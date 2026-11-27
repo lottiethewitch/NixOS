@@ -18,6 +18,7 @@
     ../modules/writing.nix
     ../modules/steam.nix
     ../modules/ui/niri.nix
+    ../modules/fingerprint.nix
   ];
 
   # Bootloader.
