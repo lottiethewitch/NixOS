@@ -20,3 +20,10 @@ icon_size = 14
 title_scroll = "always"
 display = "icon_and_text"
 show_empty_label = true
+
+[widget.battery]
+type = "battery"
+display_mode = "graphic"
+show_label = "true"
+warning_color = "error"
+
