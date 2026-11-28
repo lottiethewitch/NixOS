@@ -20,6 +20,7 @@
     libwacom
     mako
     noctalia-shell
+    noctalia-greeter
     niri
     xwayland-satellite
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
