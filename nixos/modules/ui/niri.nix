@@ -1,6 +1,9 @@
 { inputs, pkgs, ... }:
 
 {
+  inputs = [
+    inputs.noctalia-greeter.nixosModules.default
+  ];
   programs.niri.enable = true;
 
   services.displayManager.noctalia-greeter = {
