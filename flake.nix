@@ -2,73 +2,75 @@
   description = "what if we were bitches";
 
   inputs = {
-	# Nixpkgs
-	nixpkgs.url = "github:nixos/nixpkgs/release-26.05";
+    # Nixpkgs
+    nixpkgs.url = "github:nixos/nixpkgs/release-26.11";
 
-	# Home manager !
-	home-manager = {
-	  url = "github:nix-community/home-manager/release-26.05";
-	  inputs.nixpkgs.follows = "nixpkgs";
-	};
+    # Home manager !
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-	nixvim = {
-	  url = "github:nix-community/nixvim/nixos-26.05";
-	  inputs.nixpkgs.follows = "nixpkgs";
-	};
+    nixvim = {
+      url = "github:nix-community/nixvim/nixos-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-	noctalia = {
+    noctalia = {
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs"; # this line is optional, prevents downloading two versions of nixpkgs but disables cache
     };
 
   };
 
-  outputs = {
-	nixpkgs,
-	home-manager,
-	...
-	} @ inputs: let
-	in {
-	  # NixOS configuration entrypoint
-	  nixosConfigurations = {
-		mettaton = nixpkgs.lib.nixosSystem {
-		  specialArgs = {inherit inputs;};
-		  modules = with inputs; [
-			./nixos/mettaton/mettaton.nix
-		  ];
-		};
+  outputs =
+    {
+      nixpkgs,
+      home-manager,
+      ...
+    }@inputs:
+    let
+    in
+    {
+      # NixOS configuration entrypoint
+      nixosConfigurations = {
+        mettaton = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = with inputs; [
+            ./nixos/mettaton/mettaton.nix
+          ];
+        };
 
-		neo = nixpkgs.lib.nixosSystem {
-		  specialArgs = {inherit inputs;};
-		  # > Our main nixos configuration file <
-		  modules = with inputs; [
-			./nixos/neo/neo.nix
-		  ];
-		};
-	  };
+        neo = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          # > Our main nixos configuration file <
+          modules = with inputs; [
+            ./nixos/neo/neo.nix
+          ];
+        };
+      };
 
-	  # Standalone home-manager configuration entrypoint
-	  homeConfigurations = {
-		"lottie@mettaton" = home-manager.lib.homeManagerConfiguration {
-		  # Home-manager requires 'pkgs' instance
-		  pkgs = nixpkgs.legacyPackages.x86_64-linux; # FIXME replace x86_64-linux with your architecure 
-		  extraSpecialArgs = {inherit inputs;};
-		  # > Our main home-manager configuration file <
-		  modules = [
-			./home-manager/home.nix
-		  ];
-		};
+      # Standalone home-manager configuration entrypoint
+      homeConfigurations = {
+        "lottie@mettaton" = home-manager.lib.homeManagerConfiguration {
+          # Home-manager requires 'pkgs' instance
+          pkgs = nixpkgs.legacyPackages.x86_64-linux; # FIXME replace x86_64-linux with your architecure
+          extraSpecialArgs = { inherit inputs; };
+          # > Our main home-manager configuration file <
+          modules = [
+            ./home-manager/home.nix
+          ];
+        };
 
-
-		"lottie@neo" = home-manager.lib.homeManagerConfiguration {
-		  # Home-manager requires 'pkgs' instance
-		  pkgs = nixpkgs.legacyPackages.x86_64-linux; # FIXME replace x86_64-linux with your architecure 
-		  extraSpecialArgs = {inherit inputs;};
-		  # > Our main home-manager configuration file <
-		  modules = [
-			./home-manager/home.nix
-		  ];
-		};
-	  };
-	};
+        "lottie@neo" = home-manager.lib.homeManagerConfiguration {
+          # Home-manager requires 'pkgs' instance
+          pkgs = nixpkgs.legacyPackages.x86_64-linux; # FIXME replace x86_64-linux with your architecure
+          extraSpecialArgs = { inherit inputs; };
+          # > Our main home-manager configuration file <
+          modules = [
+            ./home-manager/home.nix
+          ];
+        };
+      };
+    };
 }
