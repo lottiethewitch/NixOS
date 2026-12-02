@@ -8,7 +8,7 @@
     fuzzel
     libwacom
     mako
-    noctalia-shell
+    noctalia
     niri
     xwayland-satellite
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
