@@ -8,31 +8,31 @@
 
   home.username = "lottie";
   home.homeDirectory = "/home/lottie";
- 
+
   programs.direnv = {
     enable = true;
-	nix-direnv.enable = true;
-	enableZshIntegration = true;
+    nix-direnv.enable = true;
+    enableZshIntegration = true;
   };
 
   home.sessionPath = [
-	"$HOME/bin"
+    "$HOME/bin"
   ];
 
   #				  #
   # DOTFILES !!!! #
   #				  #
-  
+
   programs.kitty = {
-	enable = true;
+    enable = true;
   };
-  
+
   programs.noctalia = {
-	enable = true;
-	systemd.enable = true;
-	settings = ./dotfiles/noctalia/config.toml;
+    enable = true;
+    systemd.enable = true;
+    settings = ./dotfiles/noctalia/config.toml;
   };
-  
+
   home.stateVersion = "25.11"; # Please read the comment before changing.
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
@@ -42,7 +42,8 @@
 
   home.file = {
 
-	".config/starship.toml".source = ./dotfiles/starship.toml;
+    ".config/starship.toml".source = ./dotfiles/starship.toml;
+    ".config/helix/config.toml".source = ./dotfiles/helix/config.toml;
     # # Building this configuration will create a copy of 'dotfiles/screenrc' in
     # # the Nix store. Activating the configuration will then make '~/.screenrc' a
     # # symlink to the Nix store copy.
@@ -80,16 +81,16 @@
   programs.home-manager.enable = true;
 
   home.extraProfileCommands = ''
-	  if [[ -w $out/share/mime && -w $out/share/mime/packages && -d $out/share/mime/packages ]]; then
-		XDG_DATA_DIRS=$out/share \
-		PKGSYSTEM_ENABLE_FSYNC=0 \
-	${pkgs.buildPackages.shared-mime-info}/bin/update-mime-database \
-		  -V $out/share/mime > /dev/null
-	  fi
+    	  if [[ -w $out/share/mime && -w $out/share/mime/packages && -d $out/share/mime/packages ]]; then
+    		XDG_DATA_DIRS=$out/share \
+    		PKGSYSTEM_ENABLE_FSYNC=0 \
+    	${pkgs.buildPackages.shared-mime-info}/bin/update-mime-database \
+    		  -V $out/share/mime > /dev/null
+    	  fi
 
-	  if [[ -w $out/share/applications ]]; then
-	${pkgs.buildPackages.desktop-file-utils}/bin/update-desktop-database \
-		  $out/share/applications
-	  fi
+    	  if [[ -w $out/share/applications ]]; then
+    	${pkgs.buildPackages.desktop-file-utils}/bin/update-desktop-database \
+    		  $out/share/applications
+    	  fi
   '';
 }

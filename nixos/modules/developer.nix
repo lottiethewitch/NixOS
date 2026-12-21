@@ -12,6 +12,7 @@
     hugo
     qtcreator
     godot
+    steelix
   ];
 
 }
