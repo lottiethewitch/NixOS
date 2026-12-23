@@ -20,3 +20,9 @@ icon_size = 14
 title_scroll = "always"
 display = "icon_and_text"
 show_empty_label = true
+
+[lockscreen]
+enabled = true;
+allow_empty_password = true;
+blurred_desktop = true;
+fingerprint = true;
