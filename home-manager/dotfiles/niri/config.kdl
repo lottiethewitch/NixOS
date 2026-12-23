@@ -293,7 +293,7 @@ layout {
     // You can change how the focus ring looks.
     focus-ring {
         width 4
-        active-color "#7fc8ff"
+        active-color "#D286F0"
         inactive-color "#505050"
 
         // You can also use gradients. They take precedence over solid colors.
@@ -303,7 +303,7 @@ layout {
         // You can use any CSS linear-gradient tool on the web to set these up.
         // Changing the color space is also supported, check the wiki for more info.
         //
-        active-gradient from="#D286F0" to="#E7C5F0" angle=90
+        // active-gradient from="#D286F0" to="#E7C5F0" angle=90
 
         // You can also color the gradient relative to the entire view
         // of the workspace, rather than relative to just the window itself.
