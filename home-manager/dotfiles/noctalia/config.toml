@@ -22,7 +22,7 @@ display = "icon_and_text"
 show_empty_label = true
 
 [lockscreen]
-enabled = true;
-allow_empty_password = true;
-blurred_desktop = true;
-fingerprint = true;
+enabled = true
+allow_empty_password = true
+blurred_desktop = true
+fingerprint = true
