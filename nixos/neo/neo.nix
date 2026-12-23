@@ -12,7 +12,6 @@
   imports = [
     # Include the results of the hardware scan.
     ../modules
-    ../modules/display
     ../modules/ui/niri.nix
     ../modules/nvidia/nvidia.nix
     ./hardware-configuration.nix
