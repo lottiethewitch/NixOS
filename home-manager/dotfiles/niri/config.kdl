@@ -293,7 +293,7 @@ layout {
     // You can change how the focus ring looks.
     focus-ring {
         width 4
-        active-color "#D286F0"
+        active-color "##FFACD6"
         inactive-color "#505050"
 
         // You can also use gradients. They take precedence over solid colors.
