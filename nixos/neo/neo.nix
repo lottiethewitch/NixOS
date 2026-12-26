@@ -13,6 +13,7 @@
     # Include the results of the hardware scan.
     ../modules
     ../modules/ui/niri.nix
+    ../modules/display
     ../modules/nvidia/nvidia.nix
     ./hardware-configuration.nix
   ];

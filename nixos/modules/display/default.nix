@@ -24,7 +24,7 @@
       config = {
         common.default = [
           "gtk"
-          "kde"
+          "gnome"
         ];
       };
       extraPortals = [
