@@ -192,6 +192,12 @@
   # Allow unfree packages
   nixpkgs.config = {
     allowUnfree = true;
+    allowUnfreePredicate =
+      pkg:
+      builtins.elem (lib.getName pkg) [
+        "steam-unwrapped"
+        "steam-run"
+      ];
     android_sdk.accept_license = true;
   };
 
