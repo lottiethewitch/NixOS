@@ -9,6 +9,7 @@
     lutris
     steam-run
     steam
+    radicle-tui
   ];
 
 }
