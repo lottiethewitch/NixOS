@@ -9,7 +9,7 @@
     lutris
     steam-run
     steam
-    radicle-tui
+    umu-launcher
   ];
 
 }
