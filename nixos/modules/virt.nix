@@ -26,6 +26,7 @@
     iptables
     dnsmasq
     qemu
+    quickemu
     docker
     docker-compose
     phodav
