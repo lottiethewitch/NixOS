@@ -1,4 +1,9 @@
-{ inputs, pkgs, ... }:
+{
+  config,
+  inputs,
+  pkgs,
+  ...
+}:
 {
 
   imports = [
@@ -42,6 +47,7 @@
 
   home.file = {
 
+    ".emacs.d/init.el".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/emacs/init.el;
     ".config/starship.toml".source = ./dotfiles/starship.toml;
     ".config/helix/config.toml".source = ./dotfiles/helix/config.toml;
     # # Building this configuration will create a copy of 'dotfiles/screenrc' in
