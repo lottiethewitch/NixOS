@@ -4,6 +4,9 @@
   pkgs,
   ...
 }:
+let
+  dotfiles_path = "${config.home.homeDirectory}/NixOS/home-manager/dotfiles";
+in
 {
 
   imports = [
@@ -43,12 +46,14 @@
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
   # plain files is through 'home.file'.
 
-  xdg.configFile."niri/config.kdl".source = ./dotfiles/niri/config.kdl;
+  xdg.configFile."niri/config.kdl".source = "${dotfiles_path}/niri/config.kdl";
 
   home.file = {
 
-    ".emacs.d/init.el".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/emacs/init.el;
+    ".emacs.d/init.el".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles_path}/emacs/init.el";
+
     ".config/starship.toml".source = ./dotfiles/starship.toml;
+
     ".config/helix/config.toml".source = ./dotfiles/helix/config.toml;
     # # Building this configuration will create a copy of 'dotfiles/screenrc' in
     # # the Nix store. Activating the configuration will then make '~/.screenrc' a
