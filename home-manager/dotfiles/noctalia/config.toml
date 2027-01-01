@@ -26,3 +26,9 @@ enabled = true
 allow_empty_password = true
 blurred_desktop = true
 fingerprint = true
+
+[nightlight]
+enabled = true
+temperature_day = 6500
+temperature_night = 4000
+
