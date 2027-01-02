@@ -5,10 +5,10 @@
 {
   imports = [
     ./emacs.nix
-	./fuzzel.nix
+    ./fuzzel.nix
     ./git.nix
     ./kitty.nix
     ./nixvim
-	./zsh.nix
+    ./zsh.nix
   ];
 }
